@@ -1,0 +1,127 @@
+/* Guard窗口整体样式 */
+Guard {
+    background-color: #f8f9fa;
+}
+
+/* Guard窗口检测到运动时的红色背景 */
+Guard[motion="true"] {
+    background-color: #e74c3c;
+}
+
+/* 标题标签样式 */
+#guardTitleLabel {
+    font-size: 32px;
+    font-weight: bold;
+    color: #2c3e50;
+    background-color: #ecf0f1;
+    border-radius: 10px;
+    padding: 10px;
+    margin: 5px;
+}
+
+/* 检测到运动时标题标签样式 */
+#guardTitleLabel[motion="true"] {
+    font-size: 32px;
+    font-weight: bold;
+    color: white;
+    background-color: rgba(231, 76, 60, 0.8);
+    border-radius: 10px;
+    padding: 10px;
+    margin: 5px;
+}
+
+/* 状态标签正常样式 */
+#guardStatusLabel {
+    font-size: 18px;
+    color: #2c3e50;
+    background-color: #ffffff;
+    border: 2px solid #bdc3c7;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 10px;
+}
+
+/* 状态标签检测到运动时样式 */
+#guardStatusLabel[motion="true"] {
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    background-color: rgba(231, 76, 60, 0.9);
+    border: 3px solid white;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 10px;
+}
+
+/* 开始和停止按钮基础样式 */
+#guardStartButton, #guardStopButton {
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background-color: #27ae60;
+    border: none;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+/* 开始和停止按钮悬停效果 */
+#guardStartButton:hover, #guardStopButton:hover {
+    background-color: #229954;
+}
+
+/* 开始和停止按钮禁用状态 */
+#guardStartButton:disabled, #guardStopButton:disabled {
+    background-color: #95a5a6;
+    color: #7f8c8d;
+}
+
+/* 开始和停止按钮在检测到运动时的样式 */
+#guardStartButton[motion="true"], #guardStopButton[motion="true"] {
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background-color: #27ae60;
+    border: 2px solid white;
+    border-radius: 10px;
+    padding: 5px;
+}
+
+/* 返回按钮正常样式 */
+#guardBackButton {
+    font-size: 14px;
+    color: white;
+    background-color: #e74c3c;
+    border: none;
+    border-radius: 8px;
+    padding: 5px 10px;
+}
+
+/* 返回按钮悬停效果 */
+#guardBackButton:hover {
+    background-color: #c0392b;
+}
+
+/* 返回按钮在检测到运动时的样式 */
+#guardBackButton[motion="true"] {
+    font-size: 14px;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.7);
+    border: 2px solid white;
+    border-radius: 8px;
+    padding: 5px 10px;
+}
+
+/* 返回按钮在检测到运动时的悬停效果 */
+#guardBackButton[motion="true"]:hover {
+    background-color: rgba(0, 0, 0, 0.9);
+}
+
+/* 窗口主容器样式 */
+#guardMainWidget {
+    background-color: transparent;
+}
+
+/* 按钮布局容器样式 */
+#guardButtonContainer {
+    background-color: transparent;
+}

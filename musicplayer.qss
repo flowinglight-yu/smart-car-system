@@ -1,0 +1,202 @@
+/* ==================== 音乐播放器样式 ==================== */
+QWidget{
+    background-color:#25242a;
+}
+/* 列表遮罩 */
+QWidget#listMask {
+    border-image: url(:/images/musicplayer/mask.png);
+    background-color: transparent;
+}
+
+/* 音乐列表样式 */
+QListWidget#listWidget {
+    color: white;
+    font-size: 15px;
+    border: none;
+    background: #25242a;  /* 明确设置列表背景色 */
+}
+
+QListWidget#listWidget:item:active {
+    background: transparent;
+}
+
+QListWidget#listWidget:item {
+    background: transparent;
+    height: 60px;
+}
+
+QListWidget#listWidget:item:selected {
+    color: #5edcf3;
+    background: transparent;
+}
+
+QListWidget#listWidget:item:hover {
+    background: transparent;
+    color: #5edcf3;
+    border: none;
+}
+
+/* 播放按钮样式 */
+QPushButton#btn_play {
+    border-image: url(:/images/musicplayer/btn_play1.png);
+}
+
+QPushButton#btn_play:hover {
+    border-image: url(:/images/musicplayer/btn_play2.png);
+}
+
+QPushButton#btn_play:checked {
+    border-image: url(:/images/musicplayer/btn_pause1.png);
+}
+
+QPushButton#btn_play:checked:hover {
+    border-image: url(:/images/musicplayer/btn_pause2.png);
+}
+
+/* 上一曲按钮样式 */
+QPushButton#btn_previous {
+    border-image: url(:/images/musicplayer/btn_previous1.png);
+}
+
+QPushButton#btn_previous:hover {
+    border-image: url(:/images/musicplayer/btn_previous2.png);
+}
+
+/* 下一曲按钮样式 */
+QPushButton#btn_next {
+    border-image: url(:/images/musicplayer/btn_next1.png);
+}
+
+QPushButton#btn_next:hover {
+    border-image: url(:/images/musicplayer/btn_next2.png);
+}
+
+/* 收藏按钮样式 */
+QPushButton#btn_favorite {
+    border-image: url(:/images/musicplayer/btn_favorite_no.png);
+}
+
+QPushButton#btn_favorite:checked {
+    border-image: url(:/images/musicplayer/btn_favorite_yes.png);
+}
+
+/* 菜单按钮样式 */
+QPushButton#btn_menu {
+    border-image: url(:/images/musicplayer/btn_menu1.png);
+}
+
+QPushButton#btn_menu:hover {
+    border-image: url(:/images/musicplayer/btn_menu2.png);
+}
+
+/* 播放模式复选框样式 */
+QCheckBox#mode_checkbox {
+    background-color: transparent;
+    border: none;
+}
+
+/* 播放模式复选框 - 未选中状态（列表循环） */
+QCheckBox#mode_checkbox::indicator:unchecked {
+    image: url(:/images/musicplayer/btn_listcircle1.png);
+    width: 25px;
+    height: 25px;
+}
+
+QCheckBox#mode_checkbox::indicator:unchecked:hover {
+    image: url(:/images/musicplayer/btn_listcircle2.png);
+}
+
+/* 播放模式复选框 - 选中状态（单曲循环） */
+QCheckBox#mode_checkbox::indicator:checked {
+    image: url(:/images/musicplayer/btn_singleloop1.png);
+    width: 25px;
+    height: 25px;
+}
+
+QCheckBox#mode_checkbox::indicator:checked:hover {
+    image: url(:/images/musicplayer/btn_singleloop2.png);
+}
+
+/* 音量按钮样式 */
+QPushButton#btn_volume {
+    border-image: url(:/images/musicplayer/btn_volume1.png);
+}
+
+QPushButton#btn_volume:hover {
+    border-image: url(:/images/musicplayer/btn_volume2.png);
+}
+
+/* 返回按钮样式 */
+QPushButton#btn_back {
+    background-color: #4a4a4a;
+    color: white;
+    border: 2px solid #666666;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+QPushButton#btn_back:hover {
+    background-color: #5a5a5a;
+    border-color: #888888;
+}
+
+QPushButton#btn_back:pressed {
+    background-color: #3a3a3a;
+    border-color: #444444;
+}
+
+/* 播放进度条样式 */
+QSlider#durationSlider::handle:horizontal {
+    border-image: url(:/images/musicplayer/handle.png);
+}
+
+QSlider#durationSlider::sub-page:horizontal {
+    border-image: url(:/images/musicplayer/sub-page.png);
+}
+
+/* 音量控制器样式 */
+QWidget#volumeWidget {
+    background-color: rgba(37, 36, 42, 200);
+    border: 1px solid #444444;
+    border-radius: 5px;
+}
+
+/* 垂直音量滑块样式 */
+QSlider#volumeSlider {
+    background: transparent;
+}
+
+QSlider#volumeSlider::groove:vertical {
+    border: 1px solid #999999;
+    width: 8px;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #B1B1B1, stop:1 #c4c4c4);
+    margin: 0 2px;
+    border-radius: 3px;
+}
+
+QSlider#volumeSlider::handle:vertical {
+    border-image: url(:/images/musicplayer/handle.png);
+    height: 16px;
+    margin: 0 -2px;
+    border-radius: 3px;
+}
+
+QSlider#volumeSlider::sub-page:vertical {
+    border-image: url(:/images/musicplayer/sub-page.png);
+    border-radius: 3px;
+}
+
+QSlider#volumeSlider::add-page:vertical {
+    background: #666666;
+    border: 1px solid #777777;
+    border-radius: 3px;
+}
+
+/* 音量标签样式 */
+QLabel#volumeLabel {
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    background: transparent;
+}

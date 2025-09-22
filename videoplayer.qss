@@ -1,0 +1,220 @@
+/* ==================== 视频播放器样式 ==================== */
+QWidget {
+    background-image:url(:/images/videoplayer/bg.png);
+}
+
+QLabel {
+    border-image:none;
+    background:#25242a;
+}
+QWidget#video_vWidget1 {
+    border-image: url(:/images/videoplayer/mask.png);
+    background: #25242a;
+}
+QWidget#video_hWidget1 {
+    border-image: none;
+}
+QWidget#video_hWidget2 {
+    border-image: none;
+}
+/* === 底部控制面板容器样式 === */
+/* 进度条容器 - 透明背景，高度15px */
+QWidget#video_hWidget1 {
+    border-image:none;
+    background:transparent;
+}
+
+/* 控制按钮容器 - 透明背景，最小高度65px */
+QWidget#video_hWidget2 {
+    border-image:none;
+    background:transparent;
+}
+
+/* === 右侧面板样式 === */
+/* 右侧播放列表面板 - 最大宽度200px，包含播放列表 */
+QWidget#video_vWidget0 {
+    border-image:none;
+}
+
+/* === 播放列表样式 === */
+/* 播放列表主体样式 - 白色文字，半透明背景 */
+QListWidget#video_listWidget {
+    color:white;                    /* 文字颜色：白色 */
+    font-size: 15px;               /* 字体大小：15像素 */
+    border:none;                   /* 无边框 */
+    background: "#20ffffff";       /* 背景：20%透明度的白色 */
+    border-image:none;             /* 无背景图片 */
+}
+
+/* 播放列表项激活状态 - 点击时的样式 */
+QListWidget#video_listWidget:item:active {
+    background: transparent;       /* 激活时背景透明 */
+}
+
+/* 播放列表项默认样式 - 每项高度60px */
+QListWidget#video_listWidget:item {
+    background: transparent;       /* 默认背景透明 */
+    height:60;                    /* 项目高度：60像素 */
+}
+
+/* 播放列表项选中状态 - 当前播放的视频高亮显示 */
+QListWidget#video_listWidget:item:selected {
+    color:#5edcf3;                /* 选中时文字颜色：青蓝色 */
+    background: transparent;       /* 选中时背景透明 */
+}
+
+/* 播放列表项悬停状态 - 鼠标悬停时的样式 */
+QListWidget#video_listWidget:item:hover {
+    background: transparent;       /* 悬停时背景透明 */
+    color:#5edcf3;                /* 悬停时文字颜色：青蓝色 */
+    border:none;                  /* 悬停时无边框 */
+}
+
+/* === 播放控制按钮样式 === */
+/* 播放/暂停按钮 - pushButton[0] */
+/* 默认状态：播放图标 */
+QPushButton#video_btn_play {
+    border-image:url(:/images/videoplayer/btn_play1.png);
+    background:transparent;
+}
+
+/* 悬停状态：播放图标高亮 */
+QPushButton#video_btn_play:hover {
+    border-image:url(:/images/videoplayer/btn_play2.png);
+    background:transparent;
+}
+
+/* 选中状态：暂停图标（播放时显示暂停按钮） */
+QPushButton#video_btn_play:checked {
+    border-image:url(:/images/videoplayer/btn_pause1.png);
+    background:transparent;
+}
+
+/* 选中且悬停状态：暂停图标高亮 */
+QPushButton#video_btn_play:checked:hover {
+    border-image:url(:/images/videoplayer/btn_pause2.png);
+    background:transparent;
+}
+
+/* 下一首按钮 - pushButton[1] */
+/* 默认状态：下一首图标 */
+QPushButton#video_btn_next {
+    border-image:url(:/images/videoplayer/btn_next1.png);
+    background:transparent;
+}
+
+/* 悬停状态：下一首图标高亮 */
+QPushButton#video_btn_next:hover {
+    border-image:url(:/images/videoplayer/btn_next2.png);
+    background:transparent;
+}
+
+/* === 音量控制按钮样式 === */
+/* 音量减按钮 - pushButton[2] */
+/* 默认状态：音量减图标 */
+QPushButton#video_btn_volumedown {
+    border-image:url(:/images/videoplayer/btn_volumedown1.png);
+    background:transparent;
+}
+
+/* 悬停状态：音量减图标高亮 */
+QPushButton#video_btn_volumedown:hover {
+    border-image:url(:/images/videoplayer/btn_volumedown2.png);
+    background:transparent;
+}
+
+/* 音量加按钮 - pushButton[3] */
+/* 默认状态：音量加图标 */
+QPushButton#video_btn_volumeup {
+    border-image:url(:/images/videoplayer/btn_volumeup1.png);
+    background:transparent;
+}
+
+/* 悬停状态：音量加图标高亮 */
+QPushButton#video_btn_volumeup:hover {
+    border-image:url(:/images/videoplayer/btn_volumeup2.png);
+    background:transparent;
+}
+
+/* === 滑块控件样式 === */
+/* 播放进度条 - durationSlider */
+/* 进度条滑块手柄样式 */
+QSlider#video_durationSlider:handle:horizontal {
+    border-image:url(:/images/videoplayer/handle.png);
+    background:transparent;
+}
+
+/* 进度条主体样式 - 无背景图片 */
+QSlider#video_durationSlider {
+    border-image:none;
+    background:transparent;
+}
+
+/* 进度条未播放部分（滑块右侧）样式 */
+QSlider#video_durationSlider:add-page:horizontal {
+    border-image:url(:/images/videoplayer/add_page.png);
+    background:transparent;
+}
+
+/* 音量控制滑块 - volumeSlider，最大宽度80px */
+/* 音量滑块主体样式 - 无背景图片 */
+QSlider#video_volumeSlider {
+    border-image:none;
+    background:transparent;
+}
+
+/* 音量滑块手柄样式 */
+QSlider#video_volumeSlider:handle:horizontal {
+    border-image:url(:/images/videoplayer/handle.png);
+    background:transparent;
+}
+
+/* 音量滑块未使用部分（滑块右侧）样式 */
+QSlider#video_volumeSlider:add-page:horizontal {
+    border-image:url(:/images/videoplayer/add_page.png);
+    background:transparent;
+}
+
+/* === 全屏控制按钮样式 === */
+/* 全屏按钮 - pushButton[4] */
+/* 默认状态：进入全屏图标 */
+QPushButton#video_btn_screen {
+    border-image:url(:/images/videoplayer/btn_fullscreen1.png);
+    background:transparent;
+}
+
+/* 悬停状态：进入全屏图标高亮 */
+QPushButton#video_btn_screen:hover {
+    border-image:url(:/images/videoplayer/btn_fullscreen2.png);
+    background:transparent;
+}
+
+/* 选中状态：退出全屏图标（全屏时显示退出全屏按钮） */
+QPushButton#video_btn_screen:checked {
+    border-image:url(:/images/videoplayer/btn_screen1.png);
+    background:transparent;
+}
+
+/* 选中且悬停状态：退出全屏图标高亮 */
+QPushButton#video_btn_screen:checked:hover {
+    border-image:url(:/images/videoplayer/btn_screen2.png);
+    background:transparent;
+}
+/* 返回按钮样式 */
+QPushButton#btn_back {
+    background-color: #4a4a4a;
+    color: white;
+    border: 2px solid #666666;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+}
+QPushButton#btn_back:hover {
+    background-color: #5a5a5a;
+    border-color: #888888;
+}
+
+QPushButton#btn_back:pressed {
+    background-color: #3a3a3a;
+    border-color: #444444;
+}
