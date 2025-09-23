@@ -13,6 +13,9 @@ VideoPlayer::VideoPlayer(QWidget *parent)
     /* 媒体初始化 - 设置QMediaPlayer和播放列表 */
     mediaPlayerInit();
 
+    // 设置EnhancedVideoWidget的缩放模式
+    videoWidget->setScaleMode(EnhancedVideoWidget::ScaleToFit);
+
     /* 扫描本地视频 - 查找myVideo目录下的视频文件 */
     scanVideoFiles();
 
@@ -78,6 +81,13 @@ VideoPlayer::VideoPlayer(QWidget *parent)
 
 VideoPlayer::~VideoPlayer()
 {
+    if (videoPlayer) {
+        videoPlayer->stop();
+    }
+
+    if (uiUpdateTimer) {
+        uiUpdateTimer->stop();
+    }
 }
 
 /**
@@ -179,7 +189,8 @@ void VideoPlayer::videoLayout()
     listWidget->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
     /* === 创建视频显示控件 === */
-    videoWidget = new QVideoWidget();
+    // 使用优化的EnhancedVideoWidget替代QVideoWidget
+    videoWidget = new EnhancedVideoWidget();
     videoWidget->setStyleSheet("border-image: none;"
                                "background: transparent;"
                                "border:none");
@@ -290,9 +301,17 @@ void VideoPlayer::mediaPlayerInit()
 
     mediaPlaylist->clear();                            // 确保播放列表为空
     videoPlayer->setPlaylist(mediaPlaylist);           // 关联播放器和播放列表
-    videoPlayer->setVideoOutput(videoWidget);          // 设置视频输出到videoWidget
+
+    // 使用自定义的视频表面替代标准的视频输出
+    videoPlayer->setVideoOutput(videoWidget->videoSurface());
+
     mediaPlaylist->setPlaybackMode(QMediaPlaylist::Loop); // 设置循环播放模式
     videoPlayer->setVolume(50);                        // 设置默认音量50%
+
+    // 创建并设置UI更新定时器，减少UI更新频率，提高性能
+    uiUpdateTimer = new QTimer(this);
+    uiUpdateTimer->setInterval(100);  // 每100毫秒更新一次UI
+    connect(uiUpdateTimer, &QTimer::timeout, this, &VideoPlayer::updatePlayerUI);
 }
 
 /**
@@ -308,6 +327,41 @@ void VideoPlayer::resizeEvent(QResizeEvent *event)
     if (vWidget[1]) {
         // 重新设置底部控制面板的位置和大小
         vWidget[1]->setGeometry(0, this->height() - 80, this->width(), 80);
+    }
+}
+
+// 添加updatePlayerUI槽函数实现，减少UI更新频率
+void VideoPlayer::updatePlayerUI()
+{
+    if (!videoPlayer)
+        return;
+
+    // 更新进度条，但仅在用户未拖动时
+    if (!durationSlider->isSliderDown()) {
+        qint64 position = videoPlayer->position();
+        durationSlider->setValue(position / 1000);
+
+        // 更新时间标签
+        int second = position / 1000;
+        int minute = second / 60;
+        second %= 60;
+
+        QString mediaPosition;
+        mediaPosition.clear();
+
+        // 格式化分钟（补零）
+        if (minute >= 10)
+            mediaPosition = QString::number(minute, 10);
+        else
+            mediaPosition = "0" + QString::number(minute, 10);
+
+        // 格式化秒钟（补零）
+        if (second >= 10)
+            mediaPosition = mediaPosition + ":" + QString::number(second, 10);
+        else
+            mediaPosition = mediaPosition + ":0" + QString::number(second, 10);
+
+        label[0]->setText(mediaPosition);
     }
 }
 
@@ -492,31 +546,10 @@ void VideoPlayer::musicPlayerDurationChanged(qint64 duration)
  */
 void VideoPlayer::mediaPlayerPositionChanged(qint64 position)
 {
-    // 只有在用户未拖拽进度条时才更新进度条位置
-    if (!durationSlider->isSliderDown())
-        durationSlider->setValue(position / 1000);
-
-    // 转换毫秒为分:秒格式
-    int second  = position / 1000;
-    int minute = second / 60;
-    second %= 60;
-
-    QString mediaPosition;
-    mediaPosition.clear();
-
-    // 格式化分钟（补零）
-    if (minute >= 10)
-        mediaPosition = QString::number(minute, 10);
-    else
-        mediaPosition = "0" + QString::number(minute, 10);
-
-    // 格式化秒钟（补零）
-    if (second >= 10)
-        mediaPosition = mediaPosition + ":" + QString::number(second, 10);
-    else
-        mediaPosition = mediaPosition + ":0" + QString::number(second, 10);
-
-    label[0]->setText(mediaPosition);                  // 显示当前播放时间
+    // 不再每次位置变化都更新UI，而是依赖定时器更新
+    // 如果定时器还没启动，则启动它
+    if (!uiUpdateTimer->isActive())
+        uiUpdateTimer->start();
 }
 
 /**

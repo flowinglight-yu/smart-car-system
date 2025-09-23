@@ -18,6 +18,8 @@ SOURCES += \
     ap3216c.cpp \
     app.cpp \
     arcgraph.cpp \
+    customvideosurface.cpp \
+    enhancedvideowidget.cpp \
     glowtext.cpp \
     guard.cpp \
     main.cpp \
@@ -29,6 +31,8 @@ HEADERS += \
     ap3216c.h \
     app.h \
     arcgraph.h \
+    customvideosurface.h \
+    enhancedvideowidget.h \
     glowtext.h \
     guard.h \
     musicplayer.h \

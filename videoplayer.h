@@ -13,6 +13,8 @@
 #include <QSpacerItem>
 #include <QVideoWidget>
 #include <QDebug>
+#include "enhancedvideowidget.h"  // 引入我们的优化组件
+#include <QTimer>
 
 /* 媒体信息结构体 */
 struct VideoMediaObjectInfo {
@@ -41,8 +43,8 @@ private:
     /* 媒体列表 */
     QMediaPlaylist *mediaPlaylist;
 
-    /* 视频显示窗口 */
-    QVideoWidget *videoWidget;
+    /* 优化的视频显示窗口替换原来的QVideoWidget */
+    EnhancedVideoWidget *videoWidget;
 
     /* 视频列表 */
     QListWidget *listWidget;
@@ -89,6 +91,9 @@ private:
     /* 媒体初始化 */
     void mediaPlayerInit();
 
+    /* 防止频繁更新UI引起的性能问题 */
+    QTimer *uiUpdateTimer;
+
 private slots:
     /* 播放按钮点击 */
     void btn_play_clicked();
@@ -128,5 +133,8 @@ private slots:
 
     /* 音量条松开 */
     void volumeSliderReleased();
+
+    /* 更新UI信息（限制频率） */
+    void updatePlayerUI();
 };
 #endif // VIDEOPLAYER_H
